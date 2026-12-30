@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics Dashboard | FakeGuard AI</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b1220;
+    color: #e5edf7;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: #111c2e;
+    padding: 25px 16px;
+    flex-shrink: 0;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: bold;
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+.tagline {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-bottom: 35px;
+}
+
+.nav-title {
+    color: #64748b;
+    font-size: 11px;
+    margin: 20px 10px 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #12344b;
+    color: #38bdf8;
+}
+
+.main {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.header p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.header a {
+    color: #38bdf8;
+    text-decoration: none;
+    border: 1px solid #24516a;
+    padding: 10px 16px;
+    border-radius: 8px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card,
+.panel {
+    background: #111c2e;
+    border: 1px solid #24344b;
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.stat-card p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: #38bdf8;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.panel h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.chart-area {
+    position: relative;
+    height: 280px;
+    width: 100%;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #26364b;
+    font-size: 13px;
+}
+
+th {
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+td {
+    color: #dbeafe;
+}
+
+.view-link {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    background: #193c36;
+    color: #86efac;
+}
+
+.status.flagged {
+    background: #47252b;
+    color: #fda4af;
+}
+
+.empty {
+    text-align: center;
+    color: #94a3b8;
+    padding: 25px;
+}
+
+.note {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+@media (max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">FakeGuard AI</div>
+        <div class="tagline">Trust. Detect. Understand. Report.</div>
+
+        <div class="nav-title">Main Menu</div>
+
+        <a href="{{ url_for('index') }}">Dashboard</a>
+        <a href="{{ url_for('analysis_history') }}">Analysis History</a>
+        <a href="{{ url_for('compare') }}">Profile Comparison</a>
+        <a href="{{ url_for('analytics') }}" class="active">Analytics</a>
+
+        <div class="nav-title">Evidence & Support</div>
+
+        <a href="{{ url_for('evidence_history') }}">Evidence Center</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('safety') }}">Cyber Safety</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="header">
+            <div>
+                <h1>Analytics Dashboard</h1>
+                <p>Understand profile analysis activity and model results.</p>
+            </div>
+
+            <a href="{{ url_for('index') }}">Back to Dashboard</a>
+        </div>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Analyses</p>
+                <h2>{{ total }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>More Fake-Profile Patterns</p>
+                <h2>{{ more_patterns }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Fewer Fake-Profile Patterns</p>
+                <h2>{{ fewer_patterns }}</h2>
+            </div>
+
+        </section>
+
+        <section class="chart-grid">
+
+            <div class="panel">
+                <h3>Model Assessment Distribution</h3>
+                <div class="chart-area">
+                    <canvas id="assessmentChart"></canvas>
+                </div>
+                <p class="note">
+                    This chart shows the distribution of model assessments
+                    recorded in this application.
+                </p>
+            </div>
+
+            <div class="panel">
+                <h3>Monthly Analysis Activity</h3>
+                <div class="chart-area">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+                <p class="note">
+                    Monthly totals are based on saved analysis records.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="panel">
+            <h3>Recent Analysis Records</h3>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Posts</th>
+                            <th>Followers</th>
+                            <th>Following</th>
+                            <th>Assessment</th>
+                            <th>Date</th>
+                            <th>Report</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for item in recent %}
+                        <tr>
+                            <td>#{{ item.id }}</td>
+                            <td>{{ item.username }}</td>
+                            <td>{{ item.posts }}</td>
+                            <td>{{ item.followers }}</td>
+                            <td>{{ item.following }}</td>
+
+                            <td>
+                                {% if item.prediction == 1 %}
+                                    <span class="status flagged">
+                                        More Patterns
+                                    </span>
+                                {% else %}
+                                    <span class="status">
+                                        Fewer Patterns
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ item.created_at }}</td>
+
+                            <td>
+                                <a class="view-link"
+                                   href="{{ url_for('report', report_id=item.id) }}">
+                                    View Report
+                                </a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="8" class="empty">
+                                No analysis records available yet.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="note">
+                Note: Model assessments indicate patterns in the supplied
+                information. They do not prove that an account is fake or genuine.
+            </p>
+        </section>
+
+    </main>
+</div>
+
+<!-- Monthly chart data is safely prepared by Jinja -->
+<div id="analytics-data"
+     data-more="{{ more_patterns }}"
+     data-fewer="{{ fewer_patterns }}"
+     data-month-labels='[{% for item in monthly | reverse %}{{ item.month | tojson }}{% if not loop.last %},{% endif %}{% endfor %}]'
+     data-month-values='[{% for item in monthly | reverse %}{{ item.total | int }}{% if not loop.last %},{% endif %}{% endfor %}]'
+     hidden>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const dataElement = document.getElementById("analytics-data");
+
+    const morePatterns =
+        Number(dataElement.dataset.more) || 0;
+
+    const fewerPatterns =
+        Number(dataElement.dataset.fewer) || 0;
+
+    let monthLabels = [];
+    let monthValues = [];
+
+    try {
+        monthLabels = JSON.parse(
+            dataElement.dataset.monthLabels || "[]"
+        );
+
+        monthValues = JSON.parse(
+            dataElement.dataset.monthValues || "[]"
+        );
+    } catch (error) {
+        console.error("Could not read monthly analytics data:", error);
+    }
+
+    if (typeof Chart === "undefined") {
+        console.error("Chart.js could not be loaded.");
+        return;
+    }
+
+    const assessmentCanvas =
+        document.getElementById("assessmentChart");
+
+    if (assessmentCanvas) {
+        new Chart(assessmentCanvas, {
+            type: "doughnut",
+            data: {
+                labels: [
+                    "More Fake-Profile Patterns",
+                    "Fewer Fake-Profile Patterns"
+                ],
+                datasets: [{
+                    data: [morePatterns, fewerPatterns],
+                    backgroundColor: ["#fb7185", "#38bdf8"],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: "bottom",
+                        labels: {
+                            color: "#cbd5e1",
+                            padding: 18
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    const monthlyCanvas =
+        document.getElementById("monthlyChart");
+
+    if (monthlyCanvas) {
+        new Chart(monthlyCanvas, {
+            type: "bar",
+            data: {
+                labels: monthLabels,
+                datasets: [{
+                    label: "Analyses",
+                    data: monthValues,
+                    backgroundColor: "#38bdf8",
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "#cbd5e1"
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            color: "#94a3b8"
+                        },
+                        grid: {
+                            display: false
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: "#94a3b8",
+                            precision: 0
+                        },
+                        grid: {
+                            color: "#26364b"
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+});
+</script>
+
+</body>
+</html>

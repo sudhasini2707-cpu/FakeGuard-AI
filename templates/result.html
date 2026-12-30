@@ -1,0 +1,967 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Analysis Result | FakeGuard AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #080e19;
+            --panel: #101b2b;
+            --panel2: #142338;
+            --border: rgba(255,255,255,.08);
+            --text: #f2f7ff;
+            --muted: #91a2ba;
+            --cyan: #30d5df;
+            --blue: #5489ff;
+            --green: #39d6a0;
+            --orange: #ffb86c;
+            --red: #ff8585;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .page {
+            max-width: 1250px;
+            margin: auto;
+            padding: 28px 24px 50px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: linear-gradient(135deg,#1cc9d7,#426eff);
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+        }
+
+        .brand-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .brand-name span {
+            color: var(--cyan);
+        }
+
+        .brand-sub {
+            font-size: 9px;
+            color: var(--muted);
+            letter-spacing: 1.6px;
+            margin-top: 3px;
+        }
+
+        .top-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 16px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(110deg,#24c8d6,#4788ff);
+            color: #071522;
+        }
+
+        .btn-outline {
+            border-color: rgba(255,255,255,.15);
+            color: white;
+            background: rgba(255,255,255,.04);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .breadcrumb {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        .breadcrumb span {
+            color: var(--cyan);
+        }
+
+        .hero {
+            padding: 30px;
+            border-radius: 17px;
+            border: 1px solid rgba(48,213,223,.16);
+            background:
+                radial-gradient(circle at 90% 25%,rgba(48,213,223,.13),transparent 30%),
+                linear-gradient(115deg,#11263a,#122039);
+            margin-bottom: 20px;
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(25px,4vw,36px);
+            margin-bottom: 9px;
+        }
+
+        .hero p {
+            color: #a9bbd1;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .profile-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 23px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .username {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .profile-url {
+            font-size: 11px;
+            color: var(--cyan);
+            margin-top: 5px;
+            word-break: break-all;
+        }
+
+        .status {
+            padding: 9px 13px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .status-red {
+            background: rgba(255,133,133,.12);
+            color: var(--red);
+        }
+
+        .status-green {
+            background: rgba(57,214,160,.12);
+            color: var(--green);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 21px;
+        }
+
+        .card-label {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 700;
+            letter-spacing: .6px;
+        }
+
+        .card-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .card-icon {
+            font-size: 20px;
+            margin-bottom: 9px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1.15fr) minmax(270px,.85fr);
+            gap: 18px;
+            align-items: start;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 23px;
+            margin-bottom: 18px;
+            min-width: 0;
+        }
+
+        .panel h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .panel-desc {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .assessment-box {
+            padding: 20px;
+            border-radius: 12px;
+            background: linear-gradient(120deg,#142d40,#16243a);
+            border: 1px solid rgba(48,213,223,.13);
+        }
+
+        .assessment-box h3 {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .assessment-box p {
+            font-size: 11px;
+            color: #a7bad0;
+            line-height: 1.8;
+            margin-top: 10px;
+        }
+
+        .score-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 13px;
+        }
+
+        .score-heading strong {
+            font-size: 11px;
+        }
+
+        .score-value {
+            color: var(--cyan);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .progress {
+            height: 9px;
+            background: #26364b;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg,#27c7d5,#5289ff);
+            border-radius: 30px;
+        }
+
+        .metric {
+            margin-bottom: 19px;
+        }
+
+        .metric:last-child {
+            margin-bottom: 0;
+        }
+
+        .metric-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .metric-top span:last-child {
+            color: var(--cyan);
+        }
+
+        .indicator {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 13px;
+            border-radius: 9px;
+            background: #142338;
+            margin-bottom: 9px;
+        }
+
+        .indicator-icon {
+            color: var(--orange);
+            font-size: 16px;
+        }
+
+        .indicator p {
+            color: #bdcadd;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .path-step {
+            position: relative;
+            padding: 0 0 19px 34px;
+            border-left: 1px solid rgba(48,213,223,.3);
+            margin-left: 12px;
+        }
+
+        .path-step:last-child {
+            border-left-color: transparent;
+            padding-bottom: 0;
+        }
+
+        .path-number {
+            position: absolute;
+            left: -13px;
+            top: 0;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #17374b;
+            color: var(--cyan);
+            font-size: 10px;
+            font-weight: 800;
+            border: 1px solid rgba(48,213,223,.25);
+        }
+
+        .path-step strong {
+            display: block;
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .path-step p {
+            font-size: 10px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .feature-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .feature-table th,
+        .feature-table td {
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 10px;
+        }
+
+        .feature-table th {
+            color: var(--muted);
+        }
+
+        .feature-table td {
+            color: #d4e0ee;
+        }
+
+        .feature-table td:last-child {
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        .notice {
+            border: 1px solid rgba(255,184,108,.2);
+            background: rgba(255,184,108,.07);
+            border-radius: 11px;
+            padding: 16px;
+            margin-top: 18px;
+        }
+
+        .notice strong {
+            color: var(--orange);
+            font-size: 11px;
+        }
+
+        .notice p {
+            font-size: 10px;
+            color: #c4bba9;
+            line-height: 1.8;
+            margin-top: 6px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #61738c;
+            font-size: 10px;
+            padding-top: 30px;
+            line-height: 1.8;
+        }
+
+        @media(max-width:800px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid {
+                grid-template-columns: repeat(3,1fr);
+            }
+        }
+
+        @media(max-width:550px) {
+            .page {
+                padding: 18px 13px 35px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero {
+                padding: 22px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .card-value {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">⬡</div>
+            <div>
+                <div class="brand-name">
+                    FakeGuard <span>AI</span>
+                </div>
+                <div class="brand-sub">
+                    PROFILE INTELLIGENCE SYSTEM
+                </div>
+            </div>
+        </div>
+
+        <div class="top-links">
+            <a href="{{ url_for('index') }}" class="btn btn-outline">
+                ← Dashboard
+            </a>
+
+            <a href="{{ url_for('analysis_history') }}" class="btn btn-outline">
+                History
+            </a>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        Workspace / Profile Analyzer / <span>Analysis Result</span>
+    </div>
+
+    <!-- RESULT HERO -->
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            ✧ ARTIFICIAL INTELLIGENCE ASSESSMENT
+        </div>
+
+        <h1>Analysis Completed</h1>
+
+        <p>
+            Your submitted profile information has been processed
+            by the FakeGuard AI Decision Tree model.
+            Review the assessment and understand the model's
+            decision-making path below.
+        </p>
+
+        <div class="profile-row">
+
+            <div>
+                <div class="username">@{{ username }}</div>
+
+                <div class="profile-url">
+                    {{ profile_url }}
+                </div>
+            </div>
+
+            {% if prediction == 1 %}
+                <span class="status status-red">
+                    MORE FAKE-PROFILE PATTERNS
+                </span>
+            {% else %}
+                <span class="status status-green">
+                    FEWER FAKE-PROFILE PATTERNS
+                </span>
+            {% endif %}
+
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="grid">
+
+        <div class="card">
+            <div class="card-icon">▤</div>
+            <div class="card-label">TOTAL POSTS</div>
+            <div class="card-value">{{ posts }}</div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">♙</div>
+            <div class="card-label">FOLLOWERS</div>
+            <div class="card-value">{{ followers }}</div>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⇄</div>
+            <div class="card-label">FOLLOWING</div>
+            <div class="card-value">{{ following }}</div>
+        </div>
+
+    </section>
+
+    <section class="content-grid">
+
+        <!-- LEFT COLUMN -->
+
+        <div>
+
+            <!-- AI ASSESSMENT -->
+
+            <div class="panel">
+
+                <h2>AI Assessment Overview</h2>
+
+                <p class="panel-desc">
+                    Result generated using the trained Decision Tree model.
+                </p>
+
+                <div class="assessment-box">
+
+                    <div class="score-heading">
+                        <strong>Model Leaf Fake-Class Share</strong>
+
+                        <div class="score-value">
+                            {{ score | default(0, true) | round(1) }}%
+                        </div>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-fill"
+                             style="width: {{ [[score | default(0, true) | float, 0] | max, 100] | min }}%;">
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top:19px;">
+                        {{ assessment | default('Assessment unavailable', true) }}
+                    </h3>
+
+                    <p>
+                        The displayed percentage represents the proportion
+                        of the fake-labelled class in the reached training
+                        leaf. It is not a verified probability that this
+                        account is fake.
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- VISUAL METRICS -->
+
+            <div class="panel">
+
+                <h2>Profile Data Visualization</h2>
+
+                <p class="panel-desc">
+                    Comparison of the three submitted profile counts.
+                    Bars are scaled relative to the largest count.
+                </p>
+
+                <div class="metric">
+
+                    <div class="metric-top">
+                        <span>Posts</span>
+                        <span>{{ posts }}</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-fill"
+                             style="width: {{ [[posts_width | default(0, true) | float, 0] | max, 100] | min }}%;">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="metric">
+
+                    <div class="metric-top">
+                        <span>Followers</span>
+                        <span>{{ followers }}</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-fill"
+                             style="width: {{ [[followers_width | default(0, true) | float, 0] | max, 100] | min }}%;">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="metric">
+
+                    <div class="metric-top">
+                        <span>Following</span>
+                        <span>{{ following }}</span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-fill"
+                             style="width: {{ [[following_width | default(0, true) | float, 0] | max, 100] | min }}%;">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- DECISION PATH -->
+
+            <div class="panel">
+
+                <h2>Explainable AI – Decision Path</h2>
+
+                <p class="panel-desc">
+                    These are the actual Decision Tree conditions
+                    followed by the model for this profile.
+                </p>
+
+                {% for step in decision_path %}
+
+                    <div class="path-step">
+
+                        <div class="path-number">
+                            {{ loop.index }}
+                        </div>
+
+                        <strong>
+                            {{ step['label'] | default('Decision condition') }}
+                        </strong>
+
+                        <p>
+                            Input value:
+                            <b>{{ step['input_value'] | default('N/A') }}</b>
+                        </p>
+
+                        <p>
+                            Model condition:
+                            <b>
+                                {{ step['input_value'] | default('N/A') }}
+                                {{ step['operator'] | default('') }}
+                                {{ step['threshold'] | default('N/A') }}
+                            </b>
+                        </p>
+
+                        <p>
+                            Selected branch:
+                            <b>{{ step['branch'] | default('N/A') }}</b>
+                        </p>
+
+                    </div>
+
+                {% else %}
+
+                    <p class="panel-desc">
+                        Decision path is unavailable for this result.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- FEATURE DETAILS -->
+
+            <div class="panel">
+
+                <h2>Submitted Feature Details</h2>
+
+                <p class="panel-desc">
+                    Input features used by the AI model.
+                </p>
+
+                <div class="table-scroll">
+
+                    <table class="feature-table">
+
+                        <thead>
+                            <tr>
+                                <th>FEATURE</th>
+                                <th>VALUE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for key, value in features.items() %}
+
+                                <tr>
+                                    <td>
+                                        {{ key.replace('_',' ').title() }}
+                                    </td>
+
+                                    <td>
+                                        {{ value }}
+                                    </td>
+                                </tr>
+
+                            {% else %}
+
+                                <tr>
+                                    <td colspan="2">
+                                        No feature details available.
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+
+        <div>
+
+            <!-- INDICATORS -->
+
+            <div class="panel">
+
+                <h2>Identified Indicators</h2>
+
+                <p class="panel-desc">
+                    Observations based on the submitted
+                    profile information.
+                </p>
+
+                {% for indicator in indicators %}
+
+                    <div class="indicator">
+                        <div class="indicator-icon">⚑</div>
+                        <p>{{ indicator }}</p>
+                    </div>
+
+                {% else %}
+
+                    <p class="panel-desc">
+                        No additional manual indicators were listed.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- EVIDENCE UPLOAD -->
+
+            <div class="panel">
+
+                <h2>Digital Evidence Center</h2>
+
+                <p class="panel-desc">
+                    Upload a supporting screenshot and link it
+                    to this analysis.
+                </p>
+
+                <form action="{{ url_for('upload_evidence') }}"
+                      method="POST"
+                      enctype="multipart/form-data">
+
+                    <input type="hidden"
+                           name="analysis_id"
+                           value="{{ result_id }}">
+
+                    <input type="file"
+                           name="evidence"
+                           accept=".jpg,.jpeg,.png"
+                           required
+                           style="width:100%;font-size:10px;color:#aabbd1;margin-bottom:15px;">
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            style="width:100%;">
+                        + Upload Evidence
+                    </button>
+
+                </form>
+
+                <p style="font-size:10px;color:#71849d;margin-top:12px;line-height:1.7;">
+                    JPG, JPEG and PNG only. Maximum file size: 5 MB.
+                    Avoid uploading screenshots containing passwords,
+                    OTPs or unnecessary personal information.
+                </p>
+
+            </div>
+
+            <!-- NEXT ACTIONS -->
+
+            <div class="panel">
+
+                <h2>Next Actions</h2>
+
+                <p class="panel-desc">
+                    Continue your digital investigation workflow.
+                </p>
+
+                <div style="display:flex;flex-direction:column;gap:10px;">
+
+                    <a href="{{ url_for('report', report_id=result_id) }}"
+                       class="btn btn-primary">
+                        View Detailed Report →
+                    </a>
+
+                    <a href="{{ url_for('analysis_history') }}"
+                       class="btn btn-outline">
+                        Analysis History
+                    </a>
+
+                    <a href="{{ url_for('compare') }}"
+                       class="btn btn-outline">
+                        Compare Profiles
+                    </a>
+
+                    <a href="{{ url_for('index') }}"
+                       class="btn btn-outline">
+                        New Analysis
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DISCLAIMER -->
+
+    <section class="notice">
+
+        <strong>⚠ Important AI Assessment Disclaimer</strong>
+
+        <p>
+            FakeGuard AI evaluates manually supplied profile
+            information using a Decision Tree model. Its result
+            identifies patterns learned from training data;
+            it does not prove that an account is fake, fraudulent
+            or genuine. A profile should never be reported or
+            judged based only on this automated assessment.
+            Verify information independently and use official
+            reporting channels when necessary.
+        </p>
+
+    </section>
+
+    <footer class="footer">
+
+        <strong>FAKEGUARD AI</strong>
+
+        <br>
+
+        Explainable AI-Based Profile Pattern Analysis
+        & Digital Evidence Intelligence
+
+        <br>
+
+        © 2026 FakeGuard AI
+
+    </footer>
+
+</div>
+
+</body>
+</html>
+```

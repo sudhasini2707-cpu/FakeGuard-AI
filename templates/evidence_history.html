@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Evidence Center | FakeGuard AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #080e19;
+            --panel: #101b2b;
+            --panel2: #142338;
+            --border: rgba(255,255,255,.08);
+            --text: #f2f7ff;
+            --muted: #91a2ba;
+            --cyan: #30d5df;
+            --blue: #5489ff;
+            --green: #39d6a0;
+            --orange: #ffb86c;
+            --red: #ff8585;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page {
+            max-width: 1250px;
+            margin: auto;
+            padding: 28px 24px 50px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: linear-gradient(135deg,#1cc9d7,#426eff);
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+        }
+
+        .brand-name {
+            font-family: 'Space Grotesk',sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .brand-name span {
+            color: var(--cyan);
+        }
+
+        .brand-sub {
+            font-size: 9px;
+            color: var(--muted);
+            letter-spacing: 1.6px;
+            margin-top: 3px;
+        }
+
+        .top-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 16px;
+            border-radius: 9px;
+            font-size: 10px;
+            font-weight: 800;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(110deg,#24c8d6,#4788ff);
+            color: #071522;
+        }
+
+        .btn-outline {
+            border-color: rgba(255,255,255,.15);
+            color: white;
+            background: rgba(255,255,255,.04);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .breadcrumb {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb span {
+            color: var(--cyan);
+        }
+
+        .hero {
+            padding: 30px;
+            border-radius: 17px;
+            border: 1px solid rgba(48,213,223,.16);
+            background:
+                radial-gradient(circle at 90% 25%,rgba(48,213,223,.13),transparent 30%),
+                linear-gradient(115deg,#11263a,#122039);
+            margin-bottom: 20px;
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk',sans-serif;
+            font-size: clamp(25px,4vw,36px);
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #a9bbd1;
+            font-size: 12px;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .summary-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 20px;
+        }
+
+        .summary-icon {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .summary-label {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .summary-value {
+            font-family: 'Space Grotesk',sans-serif;
+            font-size: 27px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 23px;
+            margin-bottom: 18px;
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .panel-heading h2 {
+            font-family: 'Space Grotesk',sans-serif;
+            font-size: 17px;
+        }
+
+        .panel-heading p {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-row input {
+            flex: 1;
+            min-width: 0;
+            background: #0b1524;
+            color: white;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 12px 14px;
+            outline: none;
+            font-family: inherit;
+            font-size: 11px;
+        }
+
+        .search-row input:focus {
+            border-color: var(--cyan);
+        }
+
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 15px;
+        }
+
+        .evidence-card {
+            background: #0c1727;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: .2s;
+            min-width: 0;
+        }
+
+        .evidence-card:hover {
+            border-color: rgba(48,213,223,.4);
+            transform: translateY(-3px);
+        }
+
+        .preview {
+            height: 165px;
+            background: #142338;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+
+        .preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-placeholder {
+            font-size: 39px;
+            color: var(--cyan);
+        }
+
+        .evidence-content {
+            padding: 16px;
+        }
+
+        .file-type {
+            color: var(--cyan);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .file-name {
+            font-size: 12px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+            margin-bottom: 13px;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 9px 0;
+            border-top: 1px solid var(--border);
+            font-size: 9px;
+        }
+
+        .meta span:first-child {
+            color: var(--muted);
+        }
+
+        .meta span:last-child {
+            text-align: right;
+            color: #dce8f5;
+            overflow-wrap: anywhere;
+        }
+
+        .linked {
+            color: var(--green) !important;
+        }
+
+        .unlinked {
+            color: var(--orange) !important;
+        }
+
+        .view-link {
+            display: block;
+            margin-top: 13px;
+            text-align: center;
+            padding: 10px;
+            border: 1px solid rgba(48,213,223,.25);
+            border-radius: 8px;
+            color: var(--cyan);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .view-link:hover {
+            background: rgba(48,213,223,.08);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 15px;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 14px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Space Grotesk',sans-serif;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .info-box {
+            background: rgba(48,213,223,.05);
+            border: 1px solid rgba(48,213,223,.12);
+            border-radius: 10px;
+            padding: 16px;
+            color: #b5c7d9;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .info-box strong {
+            color: var(--cyan);
+        }
+
+        .footer {
+            text-align: center;
+            color: #61738c;
+            font-size: 10px;
+            padding-top: 25px;
+            line-height: 1.8;
+        }
+
+        @media(max-width:900px) {
+            .evidence-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+        }
+
+        @media(max-width:550px) {
+            .page {
+                padding: 18px 13px 35px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .evidence-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 22px;
+            }
+
+            .panel {
+                padding: 16px;
+            }
+
+            .search-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">⬡</div>
+
+            <div>
+                <div class="brand-name">
+                    FakeGuard <span>AI</span>
+                </div>
+
+                <div class="brand-sub">
+                    PROFILE INTELLIGENCE SYSTEM
+                </div>
+            </div>
+
+        </div>
+
+        <div class="top-links">
+
+            <a href="{{ url_for('index') }}"
+               class="btn btn-outline">
+                ← Dashboard
+            </a>
+
+            <a href="{{ url_for('index') }}"
+               class="btn btn-primary">
+                + New Analysis
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <div class="breadcrumb">
+        Workspace / <span>Digital Evidence Center</span>
+    </div>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            ✧ DIGITAL EVIDENCE MANAGEMENT
+        </div>
+
+        <h1>Evidence Center</h1>
+
+        <p>
+            A centralized space to review uploaded supporting
+            screenshots and their associated analysis records.
+            Keep your evidence organized and accessible.
+        </p>
+
+    </section>
+
+
+    <!-- SUMMARY -->
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <div class="summary-icon">▧</div>
+            <div class="summary-label">TOTAL EVIDENCE FILES</div>
+            <div class="summary-value" id="totalEvidence">
+                {{ records|length }}
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon">🔗</div>
+            <div class="summary-label">LINKED RECORDS</div>
+            <div class="summary-value" id="linkedEvidence">
+                {{ records|selectattr('linked_analysis_id')|list|length }}
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon">◷</div>
+            <div class="summary-label">UNLINKED FILES</div>
+            <div class="summary-value" id="unlinkedEvidence">
+                {{ records|rejectattr('linked_analysis_id')|list|length }}
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- EVIDENCE LIST -->
+
+    <section class="panel">
+
+        <div class="panel-heading">
+
+            <div>
+                <h2>Stored Evidence Files</h2>
+                <p>Review uploaded images and their linked records.</p>
+            </div>
+
+            <span style="color:var(--cyan);font-size:10px;font-weight:800;">
+                SECURE FILE COLLECTION
+            </span>
+
+        </div>
+
+
+        <div class="search-row">
+
+            <input type="text"
+                   id="evidenceSearch"
+                   placeholder="Search filename, username or analysis ID..."
+                   oninput="searchEvidence()">
+
+        </div>
+
+
+        {% if records %}
+
+            <div class="evidence-grid" id="evidenceGrid">
+
+                {% for item in records %}
+
+                    <article class="evidence-card"
+                             data-search="{{ (item.original_name ~ ' ' ~ (item.username or '') ~ ' ' ~ (item.linked_analysis_id or ''))|lower }}">
+
+                        <div class="preview">
+
+                            <img
+                                src="{{ url_for('view_evidence', filename=item.filename) }}"
+                                alt="Uploaded evidence preview"
+                                loading="lazy"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+
+                            <div class="preview-placeholder"
+                                 style="display:none;">
+                                ▧
+                            </div>
+
+                        </div>
+
+
+                        <div class="evidence-content">
+
+                            <div class="file-type">
+                                IMAGE EVIDENCE
+                            </div>
+
+                            <div class="file-name">
+                                {{ item.original_name }}
+                            </div>
+
+
+                            <div class="meta">
+                                <span>Evidence ID</span>
+                                <span>#{{ item.id }}</span>
+                            </div>
+
+
+                            <div class="meta">
+                                <span>Related Profile</span>
+
+                                <span>
+                                    {% if item.username %}
+                                        @{{ item.username }}
+                                    {% else %}
+                                        Not linked
+                                    {% endif %}
+                                </span>
+                            </div>
+
+
+                            <div class="meta">
+                                <span>Analysis ID</span>
+
+                                <span>
+                                    {% if item.linked_analysis_id %}
+                                        #{{ item.linked_analysis_id }}
+                                    {% else %}
+                                        Not linked
+                                    {% endif %}
+                                </span>
+                            </div>
+
+
+                            <div class="meta">
+                                <span>Connection</span>
+
+                                {% if item.linked_analysis_id %}
+
+                                    <span class="linked">
+                                        Linked
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="unlinked">
+                                        Unlinked
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div class="meta">
+                                <span>Uploaded</span>
+                                <span>{{ item.uploaded_at }}</span>
+                            </div>
+
+
+                            <a href="{{ url_for('view_evidence', filename=item.filename) }}"
+                               target="_blank"
+                               class="view-link">
+                                VIEW EVIDENCE →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="empty-state"
+                 id="noSearchResults"
+                 style="display:none;">
+
+                <div class="empty-icon">⌕</div>
+
+                <h3>No Matching Evidence</h3>
+
+                <p>
+                    Try searching with another filename,
+                    username or analysis ID.
+                </p>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+
+                <div class="empty-icon">▧</div>
+
+                <h3>No Evidence Uploaded Yet</h3>
+
+                <p>
+                    Your evidence collection is currently empty.
+                    Upload a supporting image from an AI analysis result
+                    to see it listed here.
+                </p>
+
+                <div style="margin-top:20px;">
+                    <a href="{{ url_for('index') }}"
+                       class="btn btn-primary">
+                        Go to Dashboard
+                    </a>
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- INFORMATION -->
+
+    <section class="info-box">
+
+        <strong>Evidence Handling Information</strong>
+
+        <br>
+
+        Evidence files are stored as supporting material for
+        profile analysis records. An uploaded screenshot alone
+        does not establish the authenticity of a profile.
+        Preserve original context and avoid sharing private
+        information belonging to other people without permission.
+
+    </section>
+
+
+    <footer class="footer">
+
+        <strong>FAKEGUARD AI</strong>
+
+        <br>
+
+        Explainable AI-Based Profile Pattern Analysis
+        & Digital Evidence Intelligence
+
+        <br>
+
+        © 2026 FakeGuard AI
+
+    </footer>
+
+</div>
+
+
+<script>
+
+    function searchEvidence() {
+
+        const searchValue =
+            document.getElementById("evidenceSearch")
+            .value.toLowerCase().trim();
+
+        const cards =
+            document.querySelectorAll(".evidence-card");
+
+        const noResults =
+            document.getElementById("noSearchResults");
+
+        let visibleCount = 0;
+
+        cards.forEach(function(card) {
+
+            const content =
+                card.dataset.search || "";
+
+            if (content.includes(searchValue)) {
+
+                card.style.display = "";
+                visibleCount++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+        if (noResults) {
+            noResults.style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

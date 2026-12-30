@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Dashboard | FakeGuard AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #07111f;
+    color: #ffffff;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 245px;
+    height: 100vh;
+    background: #0c1929;
+    border-right: 1px solid #1d354d;
+    padding: 25px 18px;
+}
+
+.logo {
+    color: #36d9ed;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.tagline {
+    color: #7890a8;
+    font-size: 11px;
+    margin-bottom: 35px;
+}
+
+.nav-title {
+    color: #6e849c;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin: 20px 10px 10px;
+    letter-spacing: 1px;
+}
+
+.nav a {
+    display: block;
+    color: #b7c9da;
+    padding: 13px 12px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: #12344a;
+    color: #36d9ed;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+}
+
+.topbar p {
+    color: #8ba1b8;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.logout {
+    padding: 10px 18px;
+    background: #49212b;
+    border: 1px solid #a83e55;
+    border-radius: 7px;
+    color: #ffb9c5;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.welcome {
+    padding: 27px;
+    background: linear-gradient(120deg, #102d42, #123d4e);
+    border: 1px solid #20556b;
+    border-radius: 13px;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    color: #36d9ed;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #c0d4e5;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: #101e30;
+    border: 1px solid #203b55;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.stat-card p {
+    color: #94a9bd;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    color: #36d9ed;
+}
+
+.section {
+    background: #101e30;
+    border: 1px solid #203b55;
+    border-radius: 12px;
+    padding: 23px;
+    margin-bottom: 25px;
+}
+
+.section h3 {
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.action-card {
+    padding: 19px;
+    background: #0b1929;
+    border: 1px solid #29445f;
+    border-radius: 9px;
+}
+
+.action-card h4 {
+    color: #36d9ed;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.action-card p {
+    color: #93a9bd;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.action-card a {
+    display: inline-block;
+    color: #36d9ed;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.action-card a:hover {
+    text-decoration: underline;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #253b51;
+    font-size: 13px;
+}
+
+th {
+    color: #36d9ed;
+}
+
+td {
+    color: #c2d0de;
+}
+
+.status {
+    color: #36d9ed;
+}
+
+.empty {
+    color: #8ba1b8;
+    padding: 15px 0;
+    font-size: 14px;
+}
+
+.notice {
+    color: #91a8bd;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+@media(max-width: 850px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 22px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    .main {
+        padding: 15px;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .section {
+        overflow-x: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">FakeGuard AI</div>
+    <div class="tagline">Trust. Detect. Understand. Report.</div>
+
+    <div class="nav-title">User Workspace</div>
+
+    <nav class="nav">
+        <a href="{{ url_for('user_dashboard') }}" class="active">
+            🏠 Dashboard
+        </a>
+
+        <a href="{{ url_for('analysis_history') }}">
+            📋 My Analysis History
+        </a>
+
+        <a href="{{ url_for('evidence_history') }}">
+            📁 My Evidence
+        </a>
+
+        <a href="{{ url_for('about') }}">
+            ℹ️ About FakeGuard
+        </a>
+
+        <a href="{{ url_for('safety') }}">
+            🛡 Cyber Safety
+        </a>
+    </nav>
+
+    <div class="nav-title">Account</div>
+
+    <nav class="nav">
+        <a href="{{ url_for('logout') }}">
+            🚪 Logout
+        </a>
+    </nav>
+
+</aside>
+
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h1>User Dashboard</h1>
+            <p>Your personal FakeGuard AI workspace</p>
+        </div>
+
+        <a class="logout" href="{{ url_for('logout') }}">
+            Logout
+        </a>
+    </header>
+
+
+    <section class="welcome">
+
+        <h2>Welcome, {{ user_name }}!</h2>
+
+        <p>
+            Welcome to FakeGuard AI. This workspace helps you
+            examine manually supplied public profile information,
+            understand suspicious patterns and maintain your
+            own analysis records.
+        </p>
+
+    </section>
+
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>My Total Analyses</p>
+            <h2>{{ total }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>More Fake-Like Patterns</p>
+            <h2>{{ more_patterns }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Fewer Fake-Like Patterns</p>
+            <h2>{{ fewer_patterns }}</h2>
+        </div>
+
+    </section>
+
+
+    <section class="section">
+
+        <h3>My Workspace</h3>
+
+        <div class="actions">
+
+            <div class="action-card">
+                <h4>🔍 Profile Analysis</h4>
+                <p>
+                    Examine manually entered profile details
+                    using the FakeGuard AI Decision Tree model.
+                </p>
+                <a href="{{ url_for('analysis_history') }}">
+                    View My Analyses →
+                </a>
+            </div>
+
+            <div class="action-card">
+                <h4>📋 Analysis History</h4>
+                <p>
+                    Review your previously saved profile
+                    analysis records and reports.
+                </p>
+                <a href="{{ url_for('analysis_history') }}">
+                    Open History →
+                </a>
+            </div>
+
+            <div class="action-card">
+                <h4>📁 Evidence Center</h4>
+                <p>
+                    Upload and manage image evidence linked
+                    to your own analysis records.
+                </p>
+                <a href="{{ url_for('evidence_history') }}">
+                    Open Evidence →
+                </a>
+            </div>
+
+            <div class="action-card">
+                <h4>🛡 Cyber Safety Center</h4>
+                <p>
+                    Learn about digital safety, responsible
+                    reporting and online protection.
+                </p>
+                <a href="{{ url_for('safety') }}">
+                    Explore Safety →
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="section">
+
+        <h3>Recent Analyses</h3>
+
+        {% if recent %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Profile</th>
+                    <th>Assessment</th>
+                    <th>Date</th>
+                    <th>Report</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in recent %}
+                <tr>
+                    <td>{{ item.username }}</td>
+
+                    <td class="status">
+                        {{ item.assessment }}
+                    </td>
+
+                    <td>{{ item.created_at }}</td>
+
+                    <td>
+                        <a
+                            href="{{ url_for('report', report_id=item.id) }}"
+                            style="color:#36d9ed;text-decoration:none;"
+                        >
+                            View Report
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <p class="empty">
+            You have not completed any profile analyses yet.
+            Your personal analysis records will appear here.
+        </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <section class="section">
+
+        <h3>Important Information</h3>
+
+        <p class="notice">
+            FakeGuard AI provides pattern-based analysis using
+            manually supplied information. A model assessment
+            is not proof that an account is fake or genuine.
+            Always verify information responsibly before taking action.
+        </p>
+
+    </section>
+
+</main>
+
+</body>
+</html>

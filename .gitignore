@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+fakeguard.db
+instance/
+uploads/
+evidence_uploads/
+.DS_Store
+*.db
+*.sqlite
+*.sqlite3
+*.pkl
+*.csv
+.gitingnore

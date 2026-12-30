@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Profile Analyzer | FakeGuard AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #07111f;
+    color: #e5edf7;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 28px 18px;
+    background: #0d192b;
+    border-right: 1px solid #263b55;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+.tagline {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-bottom: 35px;
+}
+
+.nav a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 13px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: #123452;
+    color: #38bdf8;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 35px;
+    max-width: 1250px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+}
+
+.welcome {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.back {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.intro {
+    background: linear-gradient(120deg, #102b45, #111c2e);
+    border: 1px solid #264a68;
+    border-radius: 13px;
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.intro h2 {
+    color: #38bdf8;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.form-card {
+    background: #111c2e;
+    border: 1px solid #263b55;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-size: 18px;
+    margin-bottom: 7px;
+    color: #e2e8f0;
+}
+
+.section-description {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 23px;
+    line-height: 1.6;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    background: #07111f;
+    color: #e5edf7;
+    border: 1px solid #34465e;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #38bdf8;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+select {
+    cursor: pointer;
+}
+
+small {
+    display: block;
+    color: #64748b;
+    margin-top: 7px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.submit-btn:hover {
+    background: #0369a1;
+}
+
+.notice {
+    padding: 15px;
+    background: #172b40;
+    border: 1px solid #31516d;
+    border-radius: 9px;
+    color: #bae6fd;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.error {
+    background: #47252b;
+    color: #fda4af;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.success {
+    background: #123b32;
+    color: #86efac;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    padding: 25px;
+}
+
+@media(max-width: 800px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+
+@media(max-width: 550px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">🛡️ FakeGuard AI</div>
+
+    <p class="tagline">Trust. Detect. Understand. Report.</p>
+
+    <nav class="nav">
+        <a href="{{ url_for('user_dashboard') }}">Dashboard</a>
+
+        <a href="{{ url_for('user_analyzer') }}" class="active">
+            Profile Analyzer
+        </a>
+
+        <a href="{{ url_for('analysis_history') }}">
+            Analysis History
+        </a>
+
+        <a href="{{ url_for('evidence_history') }}">
+            Evidence Center
+        </a>
+
+        <a href="{{ url_for('about') }}">About Project</a>
+
+        <a href="{{ url_for('safety') }}">Cyber Safety</a>
+
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+</aside>
+
+
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <h1>Profile Analyzer</h1>
+            <p class="welcome">
+                Welcome, {{ user_name }}. Enter the profile information below.
+            </p>
+        </div>
+
+        <a class="back" href="{{ url_for('user_dashboard') }}">
+            ← Dashboard
+        </a>
+    </div>
+
+
+    <section class="intro">
+
+        <h2>AI-Based Profile Pattern Analysis</h2>
+
+        <p>
+            FakeGuard AI uses a Decision Tree machine learning model
+            to examine profile characteristics and identify patterns
+            commonly associated with suspicious profiles.
+
+            Enter information that you are authorized to use.
+            The system will explain its prediction and save your report.
+        </p>
+
+    </section>
+
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="{{ 'success' if category == 'success' else 'error' }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+
+    <form method="POST" action="{{ url_for('analyze') }}">
+
+        <section class="form-card">
+
+            <h2 class="section-title">01. Profile Information</h2>
+
+            <p class="section-description">
+                Enter the public profile identifier and basic information.
+            </p>
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label for="profile_url">
+                        Instagram Username or Profile URL *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="profile_url"
+                        name="profile_url"
+                        placeholder="Example: sample_user"
+                        maxlength="300"
+                        required
+                    >
+
+                    <small>
+                        Enter a username or a valid Instagram profile URL.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="full_name">Profile Full Name</label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        maxlength="200"
+                        placeholder="Enter profile full name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">Profile Biography</label>
+
+                    <textarea
+                        id="bio"
+                        name="bio"
+                        maxlength="5000"
+                        placeholder="Enter the available biography text"
+                    ></textarea>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="form-card">
+
+            <h2 class="section-title">02. Profile Statistics</h2>
+
+            <p class="section-description">
+                Enter the profile counts based on information you can
+                legitimately view.
+            </p>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="posts_count">Posts Count *</label>
+
+                    <input
+                        type="number"
+                        id="posts_count"
+                        name="posts_count"
+                        min="0"
+                        max="1000000000"
+                        placeholder="Example: 45"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="followers_count">Followers Count *</label>
+
+                    <input
+                        type="number"
+                        id="followers_count"
+                        name="followers_count"
+                        min="0"
+                        max="1000000000"
+                        placeholder="Example: 1200"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="following_count">Following Count *</label>
+
+                    <input
+                        type="number"
+                        id="following_count"
+                        name="following_count"
+                        min="0"
+                        max="1000000000"
+                        placeholder="Example: 350"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="following_tag_count">
+                        Following Tag Count *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="following_tag_count"
+                        name="following_tag_count"
+                        min="0"
+                        max="1000000000"
+                        placeholder="Enter available count"
+                        required
+                    >
+
+                    <small>
+                        Enter the count you can verify. Do not guess.
+                    </small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="form-card">
+
+            <h2 class="section-title">03. Profile Characteristics</h2>
+
+            <p class="section-description">
+                Select the characteristics that match the information
+                you have observed.
+            </p>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="has_anonymous_profile_picture">
+                        Profile Picture Status *
+                    </label>
+
+                    <select
+                        id="has_anonymous_profile_picture"
+                        name="has_anonymous_profile_picture"
+                        required
+                    >
+                        <option value="0">Available / Not anonymous</option>
+                        <option value="1">Anonymous / Unavailable</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="is_private">Account Privacy *</label>
+
+                    <select
+                        id="is_private"
+                        name="is_private"
+                        required
+                    >
+                        <option value="0">Public</option>
+                        <option value="1">Private</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="ext_url_present">
+                        External Profile Link *
+                    </label>
+
+                    <select
+                        id="ext_url_present"
+                        name="ext_url_present"
+                        required
+                    >
+                        <option value="0">No external link</option>
+                        <option value="1">External link available</option>
+                    </select>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div class="notice">
+            <strong>Important information:</strong>
+
+            This tool analyzes manually supplied profile characteristics.
+            Its output is a machine-learning pattern indication, not proof
+            that an account is fake or genuine. Private account details
+            should not be guessed or accessed without permission.
+        </div>
+
+
+        <button type="submit" class="submit-btn">
+            🛡️ Analyze Profile with AI
+        </button>
+
+    </form>
+
+
+    <div class="footer">
+        © 2026 FakeGuard AI | AI-Based Profile Pattern Intelligence
+    </div>
+
+</main>
+
+</body>
+</html>

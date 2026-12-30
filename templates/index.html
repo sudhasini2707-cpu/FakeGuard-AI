@@ -1,0 +1,1677 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FakeGuard AI | Intelligence Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #080e19;
+            --panel: #101b2b;
+            --panel2: #142338;
+            --border: rgba(255,255,255,.08);
+            --text: #f2f7ff;
+            --muted: #91a2ba;
+            --cyan: #30d5df;
+            --blue: #5489ff;
+            --green: #39d6a0;
+            --orange: #ffb86c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, textarea, select {
+            font: inherit;
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            background: #0b1422;
+            border-right: 1px solid var(--border);
+            padding: 26px 17px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 20;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px;
+            margin-bottom: 42px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #1cc9d7, #426eff);
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            color: white;
+            box-shadow: 0 0 25px rgba(48,213,223,.18);
+        }
+
+        .brand-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -.6px;
+        }
+
+        .brand-name span {
+            color: var(--cyan);
+        }
+
+        .brand-sub {
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 2px;
+            margin-top: 3px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #667a96;
+            letter-spacing: 1.8px;
+            padding: 0 12px;
+            margin: 12px 0;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 13px;
+            color: #9aacc4;
+            font-size: 13px;
+            border-radius: 10px;
+            transition: .2s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: rgba(48,213,223,.11);
+            color: var(--cyan);
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .support-box {
+            padding: 15px;
+            background: linear-gradient(135deg, #132e40, #172640);
+            border: 1px solid rgba(48,213,223,.16);
+            border-radius: 13px;
+            margin-bottom: 17px;
+        }
+
+        .support-box strong {
+            display: block;
+            font-size: 12px;
+            margin: 8px 0 5px;
+        }
+
+        .support-box p {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .support-box a {
+            display: inline-block;
+            color: var(--cyan);
+            font-size: 11px;
+            margin-top: 10px;
+            font-weight: 700;
+        }
+
+        .logout {
+            display: block;
+            padding: 12px;
+            color: #ff9292;
+            font-size: 13px;
+            border-radius: 9px;
+        }
+
+        .logout:hover {
+            background: rgba(255,100,100,.08);
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 255px;
+            width: calc(100% - 255px);
+            padding: 28px 35px 45px;
+            max-width: 1800px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .breadcrumb {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .breadcrumb span {
+            color: var(--cyan);
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .system-status {
+            padding: 9px 13px;
+            border: 1px solid rgba(57,214,160,.2);
+            background: rgba(57,214,160,.07);
+            border-radius: 30px;
+            color: var(--green);
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--green);
+        }
+
+        .avatar {
+            width: 37px;
+            height: 37px;
+            background: linear-gradient(135deg,#28cbd8,#507aff);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 35px;
+            border: 1px solid rgba(48,213,223,.16);
+            border-radius: 19px;
+            background:
+                radial-gradient(circle at 85% 35%, rgba(39,133,203,.2), transparent 30%),
+                linear-gradient(110deg,#11263a,#10213a 60%,#142b45);
+            margin-bottom: 27px;
+        }
+
+        .hero::after {
+            content: "◈";
+            position: absolute;
+            right: 65px;
+            top: 15px;
+            font-size: 170px;
+            color: rgba(48,213,223,.07);
+            font-family: sans-serif;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 660px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 10px;
+            color: var(--cyan);
+            letter-spacing: 2px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(27px, 3vw, 40px);
+            line-height: 1.18;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 span {
+            color: var(--cyan);
+        }
+
+        .hero p {
+            color: #aabbd1;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 590px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 18px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(110deg,#24c8d6,#4788ff);
+            color: #071522;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(48,213,223,.2);
+        }
+
+        .btn-outline {
+            border-color: rgba(255,255,255,.18);
+            color: white;
+            background: rgba(255,255,255,.04);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        /* SECTION */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 28px 0 15px;
+            gap: 12px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+        }
+
+        .section-heading p {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .small-link {
+            color: var(--cyan);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 15px;
+        }
+
+        .stat-card {
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: linear-gradient(145deg,#111e30,#101a29);
+            transition: .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(48,213,223,.3);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-icon {
+            width: 37px;
+            height: 37px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 17px;
+        }
+
+        .cyan-bg {
+            background: rgba(48,213,223,.12);
+            color: var(--cyan);
+        }
+
+        .blue-bg {
+            background: rgba(84,137,255,.13);
+            color: #83a8ff;
+        }
+
+        .green-bg {
+            background: rgba(57,214,160,.12);
+            color: var(--green);
+        }
+
+        .orange-bg {
+            background: rgba(255,184,108,.12);
+            color: var(--orange);
+        }
+
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 29px;
+            font-weight: 700;
+            margin-top: 17px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        /* CONTENT GRID */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1.5fr) minmax(260px,.85fr);
+            gap: 17px;
+            align-items: start;
+        }
+
+        .panel {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #101b2b;
+            padding: 22px;
+            min-width: 0;
+        }
+
+        .panel-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .panel-subtitle {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px;
+            margin-bottom: 20px;
+        }
+
+        /* ANALYSIS FORM */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+        .field.full {
+            grid-column: 1/-1;
+        }
+
+        .field label {
+            display: block;
+            font-size: 11px;
+            color: #b7c7db;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .field input,
+        .field textarea,
+        .field select {
+            width: 100%;
+            background: #0b1523;
+            border: 1px solid rgba(255,255,255,.1);
+            color: white;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(48,213,223,.08);
+        }
+
+        .field textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .field select option {
+            background: #101b2b;
+        }
+
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #b7c7db;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .check-row input {
+            accent-color: var(--cyan);
+        }
+
+        .form-note {
+            color: #71849d;
+            font-size: 10px;
+            line-height: 1.7;
+            margin-top: 12px;
+        }
+
+        /* AI EXPLANATION */
+
+        .ai-card {
+            background: linear-gradient(145deg,#132d40,#14213a);
+            border: 1px solid rgba(48,213,223,.16);
+            border-radius: 12px;
+            padding: 17px;
+            margin-bottom: 13px;
+        }
+
+        .ai-card h3 {
+            font-size: 13px;
+            margin: 9px 0;
+        }
+
+        .ai-card p {
+            color: #a6b9d0;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .ai-symbol {
+            font-size: 24px;
+        }
+
+        .workflow {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .workflow-step {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 26px;
+            height: 26px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            background: rgba(48,213,223,.12);
+            color: var(--cyan);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .workflow-step strong {
+            font-size: 11px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .workflow-step p {
+            font-size: 10px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* RECENT ACTIVITY */
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 540px;
+        }
+
+        th {
+            text-align: left;
+            color: #71849d;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            font-size: 11px;
+            padding: 14px 10px;
+            color: #c5d2e2;
+            border-bottom: 1px solid rgba(255,255,255,.05);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 30px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .badge-red {
+            color: #ff9a9a;
+            background: rgba(255,100,100,.1);
+        }
+
+        .badge-green {
+            color: var(--green);
+            background: rgba(57,214,160,.1);
+        }
+
+        .view-link {
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px 10px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* QUICK ACCESS */
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 13px;
+        }
+
+        .quick-card {
+            padding: 17px;
+            background: #101b2b;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: .2s;
+        }
+
+        .quick-card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-3px);
+        }
+
+        .quick-card .icon {
+            font-size: 23px;
+            margin-bottom: 13px;
+        }
+
+        .quick-card strong {
+            font-size: 12px;
+            display: block;
+        }
+
+        .quick-card p {
+            font-size: 10px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-top: 6px;
+        }
+
+        /* SAFETY BANNER */
+
+        .safety-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 21px;
+            border-radius: 14px;
+            background: linear-gradient(105deg,#153b3a,#132a40);
+            border: 1px solid rgba(57,214,160,.17);
+            margin-top: 25px;
+        }
+
+        .safety-banner h3 {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .safety-banner p {
+            font-size: 11px;
+            color: #a7c5c4;
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            color: #61738c;
+            font-size: 10px;
+            padding-top: 32px;
+            line-height: 1.8;
+        }
+
+        .flash-message {
+            padding: 12px 15px;
+            border-radius: 9px;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+
+        .flash-error {
+            background: rgba(255,100,100,.1);
+            color: #ffaaaa;
+        }
+
+        .flash-success {
+            background: rgba(57,214,160,.1);
+            color: var(--green);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1100px) {
+            .stats {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .quick-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:760px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 8px;
+            }
+
+            .brand {
+                padding: 0;
+                justify-content: center;
+            }
+
+            .brand-text,
+            .nav-label,
+            .nav a span:last-child,
+            .support-box,
+            .logout span {
+                display: none;
+            }
+
+            .nav a {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .nav-icon {
+                font-size: 19px;
+            }
+
+            .main {
+                margin-left: 70px;
+                width: calc(100% - 70px);
+                padding: 20px 14px 35px;
+            }
+
+            .hero {
+                padding: 25px 20px;
+            }
+
+            .hero::after {
+                right: -10px;
+                font-size: 110px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .system-status {
+                font-size: 9px;
+                padding: 8px;
+            }
+        }
+
+        @media(max-width:480px) {
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 13px;
+            }
+
+            .stat-value {
+                font-size: 23px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .quick-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .safety-banner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">⬡</div>
+
+            <div class="brand-text">
+                <div class="brand-name">
+                    FakeGuard <span>AI</span>
+                </div>
+
+                <div class="brand-sub">
+                    DIGITAL TRUST PLATFORM
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="nav">
+
+            <a href="{{ url_for('index') }}" class="active">
+                <span class="nav-icon">◫</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#analyzer">
+                <span class="nav-icon">⌕</span>
+                <span>Profile Analyzer</span>
+            </a>
+
+            <a href="{{ url_for('analysis_history') }}">
+                <span class="nav-icon">◷</span>
+                <span>Analysis History</span>
+            </a>
+
+            <a href="{{ url_for('compare') }}">
+                <span class="nav-icon">⇄</span>
+                <span>Compare Profiles</span>
+            </a>
+
+            <div class="nav-label">INTELLIGENCE</div>
+
+            <a href="{{ url_for('analytics') }}">
+                <span class="nav-icon">▥</span>
+                <span>Analytics</span>
+            </a>
+
+            <a href="{{ url_for('evidence_history') }}">
+                <span class="nav-icon">▤</span>
+                <span>Evidence Center</span>
+            </a>
+
+            <a href="{{ url_for('safety') }}">
+                <span class="nav-icon">♡</span>
+                <span>Cyber Safety</span>
+            </a>
+
+            <div class="nav-label">INFORMATION</div>
+
+            <a href="{{ url_for('about') }}">
+                <span class="nav-icon">ⓘ</span>
+                <span>About Project</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="support-box">
+                <div style="font-size:22px;">🛡️</div>
+
+                <strong>Stay Digitally Safe</strong>
+
+                <p>
+                    Learn how to identify suspicious
+                    profile patterns and protect your
+                    digital identity.
+                </p>
+
+                <a href="{{ url_for('safety') }}">
+                    Explore Safety Center →
+                </a>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="logout">
+                <span>↪ &nbsp; Sign Out</span>
+                <span style="display:none;">↪</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <div class="breadcrumb">
+                    Workspace / <span>Dashboard</span>
+                </div>
+
+                <div style="font-size:11px;color:#71849d;margin-top:5px;">
+                    AI-powered digital profile intelligence
+                </div>
+            </div>
+
+            <div class="top-right">
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    Platform Active
+                </div>
+
+                <div class="avatar">F</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message
+                    {% if category == 'error' %}
+                        flash-error
+                    {% else %}
+                        flash-success
+                    {% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    INTELLIGENT DIGITAL PROFILE ANALYSIS
+                </div>
+
+                <h1>
+                    Understand Digital Trust
+                    with <span>Artificial Intelligence.</span>
+                </h1>
+
+                <p>
+                    FakeGuard AI is an intelligent profile pattern
+                    analysis and digital evidence management platform.
+                    Explore manually supplied public profile information,
+                    understand AI-generated patterns and organize
+                    supporting evidence in one place.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#analyzer" class="btn btn-primary">
+                        + Start New Analysis
+                    </a>
+
+                    <a href="{{ url_for('about') }}"
+                       class="btn btn-outline">
+                        Explore Platform →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Platform Overview</h2>
+                <p>Your project's analysis activity at a glance.</p>
+            </div>
+
+            <a href="{{ url_for('analytics') }}" class="small-link">
+                View Analytics →
+            </a>
+
+        </div>
+
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">
+                        Total Analyses
+                    </span>
+
+                    <span class="stat-icon cyan-bg">⌕</span>
+                </div>
+
+                <div class="stat-value">
+                    {{ stats.total_analyses }}
+                </div>
+
+                <div class="stat-label">
+                    Profiles assessed
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">
+                        More Patterns
+                    </span>
+
+                    <span class="stat-icon orange-bg">⚑</span>
+                </div>
+
+                <div class="stat-value">
+                    {{ stats.total_flagged }}
+                </div>
+
+                <div class="stat-label">
+                    Model indicated more patterns
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">
+                        Fewer Patterns
+                    </span>
+
+                    <span class="stat-icon green-bg">✓</span>
+                </div>
+
+                <div class="stat-value">
+                    {{ stats.total_reviewed }}
+                </div>
+
+                <div class="stat-label">
+                    Model indicated fewer patterns
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">
+                        Evidence Files
+                    </span>
+
+                    <span class="stat-icon blue-bg">▤</span>
+                </div>
+
+                <div class="stat-value">
+                    {{ stats.total_evidence }}
+                </div>
+
+                <div class="stat-label">
+                    Uploaded evidence records
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE ANALYSIS -->
+
+        <div class="section-heading" id="analyzer">
+
+            <div>
+                <h2>AI Profile Analyzer</h2>
+                <p>
+                    Enter manually observed public profile information
+                    to generate a preliminary assessment.
+                </p>
+            </div>
+
+        </div>
+
+
+        <section class="content-grid">
+
+            <div class="panel">
+
+                <div class="panel-title">
+                    New Profile Assessment
+                </div>
+
+                <div class="panel-subtitle">
+                    Profile information input
+                </div>
+
+                <form action="{{ url_for('analyze') }}"
+                      method="POST">
+
+                    <div class="field full">
+
+                        <label>Instagram Username or Profile URL *</label>
+
+                        <input type="text"
+                               name="profile_url"
+                               placeholder="Example: username or instagram.com/username"
+                               required
+                               maxlength="300">
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label>Full Name</label>
+
+                            <input type="text"
+                                   name="full_name"
+                                   placeholder="Enter observed full name"
+                                   maxlength="200">
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>Posts Count *</label>
+
+                            <input type="number"
+                                   name="posts_count"
+                                   min="0"
+                                   max="1000000000"
+                                   placeholder="0"
+                                   required>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>Followers Count *</label>
+
+                            <input type="number"
+                                   name="followers_count"
+                                   min="0"
+                                   max="1000000000"
+                                   placeholder="0"
+                                   required>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>Following Count *</label>
+
+                            <input type="number"
+                                   name="following_count"
+                                   min="0"
+                                   max="1000000000"
+                                   placeholder="0"
+                                   required>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>Following Tag Count *</label>
+
+                            <input type="number"
+                                   name="following_tag_count"
+                                   min="0"
+                                   max="1000000000"
+                                   placeholder="0"
+                                   required>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>Profile Picture</label>
+
+                            <select name="has_anonymous_profile_picture">
+                                <option value="0">
+                                    Normal / Available
+                                </option>
+
+                                <option value="1">
+                                    Anonymous / Unavailable
+                                </option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>Account Privacy</label>
+
+                            <select name="is_private">
+                                <option value="0">Public</option>
+                                <option value="1">Private</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>External Link</label>
+
+                            <select name="ext_url_present">
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="field full">
+
+                            <label>Profile Biography</label>
+
+                            <textarea name="bio"
+                                      placeholder="Enter publicly visible biography information..."
+                                      maxlength="5000"></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            style="width:100%;margin-top:5px;">
+
+                        ◈ &nbsp; Analyze Profile with AI
+
+                    </button>
+
+                    <p class="form-note">
+                        Note: Enter only information that you are
+                        permitted to view. This tool does not access
+                        hidden emails, private phone numbers,
+                        passwords or private account information.
+                    </p>
+
+                </form>
+
+            </div>
+
+
+            <!-- AI WORKFLOW -->
+
+            <div>
+
+                <div class="ai-card">
+
+                    <div class="ai-symbol">✧</div>
+
+                    <h3>Explainable AI Engine</h3>
+
+                    <p>
+                        Our Decision Tree model evaluates supplied
+                        profile features and displays the conditions
+                        followed to reach its assessment.
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-title">
+                        How FakeGuard Works
+                    </div>
+
+                    <div class="panel-subtitle">
+                        A simple, transparent workflow
+                    </div>
+
+                    <div class="workflow">
+
+                        <div class="workflow-step">
+
+                            <div class="step-number">01</div>
+
+                            <div>
+                                <strong>Profile Information</strong>
+
+                                <p>
+                                    Enter manually observed public
+                                    profile details.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="workflow-step">
+
+                            <div class="step-number">02</div>
+
+                            <div>
+                                <strong>AI Pattern Analysis</strong>
+
+                                <p>
+                                    Decision Tree evaluates the
+                                    supplied feature values.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="workflow-step">
+
+                            <div class="step-number">03</div>
+
+                            <div>
+                                <strong>Understand Results</strong>
+
+                                <p>
+                                    Review the assessment and
+                                    decision path.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="workflow-step">
+
+                            <div class="step-number">04</div>
+
+                            <div>
+                                <strong>Organize Evidence</strong>
+
+                                <p>
+                                    Store supporting images and
+                                    generate reports.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT ANALYSES -->
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Recent Analysis Activity</h2>
+                <p>Latest profile assessments stored in your database.</p>
+            </div>
+
+            <a href="{{ url_for('analysis_history') }}"
+               class="small-link">
+                View All →
+            </a>
+
+        </div>
+
+
+        <section class="panel">
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>USERNAME</th>
+                            <th>POSTS</th>
+                            <th>FOLLOWERS</th>
+                            <th>ASSESSMENT</th>
+                            <th>REPORT</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in recent %}
+
+                        <tr>
+
+                            <td>#{{ item.id }}</td>
+
+                            <td>
+                                <strong>{{ item.username }}</strong>
+                            </td>
+
+                            <td>{{ item.posts }}</td>
+
+                            <td>{{ item.followers }}</td>
+
+                            <td>
+
+                                {% if item.prediction == 1 %}
+
+                                    <span class="badge badge-red">
+                                        More Patterns
+                                    </span>
+
+                                {% elif item.prediction == 0 %}
+
+                                    <span class="badge badge-green">
+                                        Fewer Patterns
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge">
+                                        Legacy Record
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                <a class="view-link"
+                                   href="{{ url_for('report', report_id=item.id) }}">
+                                    View →
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6">
+                                <div class="empty-state">
+                                    <div style="font-size:30px;margin-bottom:10px;">
+                                        ◈
+                                    </div>
+
+                                    No analysis records yet.
+
+                                    <br>
+
+                                    Start your first profile analysis above.
+                                </div>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACCESS -->
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Explore Intelligence Tools</h2>
+                <p>Everything you need in one digital safety workspace.</p>
+            </div>
+
+        </div>
+
+
+        <section class="quick-grid">
+
+            <a href="{{ url_for('compare') }}" class="quick-card">
+
+                <div class="icon">⇄</div>
+
+                <strong>Profile Comparison</strong>
+
+                <p>Compare two saved profile assessments.</p>
+
+            </a>
+
+
+            <a href="{{ url_for('analytics') }}" class="quick-card">
+
+                <div class="icon">▥</div>
+
+                <strong>AI Analytics</strong>
+
+                <p>Explore analysis records and trends.</p>
+
+            </a>
+
+
+            <a href="{{ url_for('evidence_history') }}" class="quick-card">
+
+                <div class="icon">▤</div>
+
+                <strong>Evidence Center</strong>
+
+                <p>Organize uploaded supporting evidence.</p>
+
+            </a>
+
+
+            <a href="{{ url_for('safety') }}" class="quick-card">
+
+                <div class="icon">♡</div>
+
+                <strong>Cyber Safety</strong>
+
+                <p>Find support contacts and reporting guidance.</p>
+
+            </a>
+
+        </section>
+
+
+        <!-- SAFETY BANNER -->
+
+        <section class="safety-banner">
+
+            <div>
+
+                <h3>Digital Safety Starts with Awareness.</h3>
+
+                <p>
+                    FakeGuard AI provides preliminary profile pattern
+                    assessments. A model result alone cannot confirm
+                    that an account is fake or genuine.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('safety') }}"
+               class="btn btn-outline">
+                Safety Center →
+            </a>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <strong>FAKEGUARD AI</strong>
+
+            <br>
+
+            Intelligent Profile Pattern Analysis
+            & Digital Evidence Intelligence
+
+            <br>
+
+            Built for Digital Awareness, Transparency and Safety.
+
+            <br>
+
+            © 2026 FakeGuard AI. All rights reserved.
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

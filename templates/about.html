@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About FakeGuard AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #0b1120;
+            color: #e8eef8;
+            font-family: Arial, sans-serif;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #111c30;
+            padding: 28px 18px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            color: #38bdf8;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .nav a {
+            display: block;
+            color: #aab8cc;
+            text-decoration: none;
+            padding: 13px 14px;
+            margin: 6px 0;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #17334c;
+            color: #38bdf8;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .top-label {
+            color: #38bdf8;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin: 14px 0;
+        }
+
+        .subtitle {
+            color: #aab8cc;
+            font-size: 15px;
+            line-height: 1.9;
+            max-width: 850px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #102d43, #17213b);
+            border: 1px solid #24516c;
+            border-radius: 18px;
+            padding: 38px;
+            margin: 30px 0;
+        }
+
+        .hero h2 {
+            color: #67e8f9;
+            font-size: 27px;
+            margin-top: 0;
+        }
+
+        .hero p {
+            color: #d0dfed;
+            line-height: 1.9;
+            max-width: 850px;
+        }
+
+        .tagline {
+            color: #38bdf8;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-top: 22px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin: 38px 0 18px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .card {
+            background: #111c30;
+            border: 1px solid #263b55;
+            border-radius: 14px;
+            padding: 23px;
+        }
+
+        .card h3 {
+            color: #67e8f9;
+            font-size: 16px;
+            margin-top: 0;
+        }
+
+        .card p {
+            color: #aab8cc;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        .feature-icon {
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .workflow {
+            background: #111c30;
+            border: 1px solid #263b55;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 17px;
+            padding: 18px 0;
+            border-bottom: 1px solid #263b55;
+        }
+
+        .workflow-step:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            background: #173c55;
+            color: #67e8f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .workflow-step h3 {
+            margin: 4px 0 7px;
+            font-size: 15px;
+        }
+
+        .workflow-step p {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .tech {
+            background: #111c30;
+            border: 1px solid #263b55;
+            border-radius: 12px;
+            padding: 20px 12px;
+            text-align: center;
+        }
+
+        .tech strong {
+            display: block;
+            color: #38bdf8;
+            margin-bottom: 8px;
+        }
+
+        .tech span {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .highlight {
+            background: #102b3d;
+            border: 1px solid #155e75;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        .highlight h2 {
+            color: #67e8f9;
+            margin-top: 0;
+        }
+
+        .highlight p {
+            color: #c1d5e5;
+            line-height: 1.8;
+        }
+
+        .highlight ul {
+            color: #c1d5e5;
+            line-height: 2;
+            padding-left: 22px;
+        }
+
+        .disclaimer {
+            background: #19283a;
+            border-left: 4px solid #38bdf8;
+            border-radius: 7px;
+            padding: 19px;
+            margin-top: 30px;
+            color: #bdcddd;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            padding: 28px 10px;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 1100px) {
+            .grid { grid-template-columns: repeat(2, 1fr); }
+            .tech-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media(max-width: 850px) {
+            .layout { display: block; }
+            .sidebar { width: 100%; }
+            .nav { display: flex; flex-wrap: wrap; }
+            .main { padding: 22px; }
+        }
+
+        @media(max-width: 550px) {
+            .grid { grid-template-columns: 1fr; }
+            .tech-grid { grid-template-columns: 1fr 1fr; }
+            h1 { font-size: 27px; }
+            .hero { padding: 23px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">FakeGuard AI</div>
+
+        <nav class="nav">
+            <a href="{{ url_for('index') }}">Dashboard</a>
+            <a href="{{ url_for('analysis_history') }}">Analysis History</a>
+            <a href="{{ url_for('compare') }}">Profile Comparison</a>
+            <a href="{{ url_for('analytics') }}">Analytics</a>
+            <a href="{{ url_for('evidence_history') }}">Evidence Center</a>
+            <a href="{{ url_for('safety') }}">Cyber Safety</a>
+            <a href="{{ url_for('about') }}" class="active">About Project</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+
+    </aside>
+
+
+    <main class="main">
+
+        <div class="top-label">ABOUT THE PROJECT</div>
+
+        <h1>Understanding FakeGuard AI</h1>
+
+        <p class="subtitle">
+            An explainable AI-based profile pattern analysis and
+            digital safety awareness platform designed to help
+            users understand potentially suspicious social media
+            profile characteristics.
+        </p>
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <h2>More Than Profile Analysis</h2>
+
+            <p>
+                FakeGuard AI is designed to make profile-pattern
+                analysis understandable, organized and useful.
+                Instead of showing only a prediction, the system
+                presents the model's decision path, feature
+                information, saved analysis records and supporting
+                digital evidence in one integrated platform.
+            </p>
+
+            <p>
+                The platform combines machine learning, web
+                technology, data visualization and digital
+                safety awareness to support informed decisions.
+            </p>
+
+            <div class="tagline">
+                TRUST. DETECT. UNDERSTAND. REPORT.
+            </div>
+
+        </section>
+
+
+        <!-- PROBLEM -->
+
+        <h2 class="section-title">The Problem We Address</h2>
+
+        <section class="grid">
+
+            <div class="card">
+                <div class="feature-icon">🔍</div>
+                <h3>Online Profile Uncertainty</h3>
+                <p>
+                    Users may find it difficult to interpret
+                    unusual or incomplete public profile
+                    characteristics.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="feature-icon">🧠</div>
+                <h3>Unclear AI Predictions</h3>
+                <p>
+                    A simple prediction without an explanation
+                    may be difficult to understand. Users need
+                    meaningful information about model decisions.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="feature-icon">📁</div>
+                <h3>Scattered Information</h3>
+                <p>
+                    Analysis records, supporting images and
+                    reports can become difficult to organize
+                    when managed separately.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- SOLUTION -->
+
+        <h2 class="section-title">Our Proposed Solution</h2>
+
+        <section class="grid">
+
+            <div class="card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Pattern Analysis</h3>
+                <p>
+                    A Decision Tree model evaluates supplied
+                    profile characteristics and produces
+                    a broad pattern classification.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="feature-icon">💡</div>
+                <h3>Explainable Results</h3>
+                <p>
+                    The application displays the conditions
+                    followed by the Decision Tree so users
+                    can understand how the result was reached.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="feature-icon">📊</div>
+                <h3>Centralized Intelligence</h3>
+                <p>
+                    Users can review history, compare
+                    analysis records, visualize statistics
+                    and organize supporting evidence.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- WORKFLOW -->
+
+        <h2 class="section-title">How FakeGuard AI Works</h2>
+
+        <section class="workflow">
+
+            <div class="workflow-step">
+                <div class="step-number">1</div>
+                <div>
+                    <h3>Enter Public Profile Information</h3>
+                    <p>
+                        The user manually supplies selected
+                        profile details such as username,
+                        biography, follower count and post count.
+                    </p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">2</div>
+                <div>
+                    <h3>Feature Preparation</h3>
+                    <p>
+                        The application converts the supplied
+                        information into numerical features
+                        required by the trained Decision Tree.
+                    </p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">3</div>
+                <div>
+                    <h3>Machine Learning Analysis</h3>
+                    <p>
+                        The Decision Tree follows its learned
+                        conditions and produces a model
+                        classification and leaf score.
+                    </p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">4</div>
+                <div>
+                    <h3>Explain the Model Decision</h3>
+                    <p>
+                        The system displays the decision path
+                        and feature values to make the model
+                        output easier to understand.
+                    </p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">5</div>
+                <div>
+                    <h3>Save and Compare Results</h3>
+                    <p>
+                        Analysis records are stored for
+                        history, profile comparison, analytics
+                        and detailed report generation.
+                    </p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="step-number">6</div>
+                <div>
+                    <h3>Organize Evidence and Find Guidance</h3>
+                    <p>
+                        Users can attach supported image evidence
+                        to an analysis and access digital
+                        safety information.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <h2 class="section-title">Key Features</h2>
+
+        <section class="grid">
+
+            <div class="card">
+                <div class="feature-icon">🌳</div>
+                <h3>Decision Tree Intelligence</h3>
+                <p>
+                    Model-based profile pattern classification
+                    with visible decision conditions.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="feature-icon">🔬</div>
+                <h3>Decision Path Explanation</h3>
+                <p>
+                    Shows which feature conditions were
+                    evaluated during an individual prediction.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="feature-icon">⇄</div>
+                <h3>Profile Comparison</h3>
+                <p>
+                    Compares two saved profile analysis
+                    records side by side.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="feature-icon">📂</div>
+                <h3>Digital Evidence Center</h3>
+                <p>
+                    Organizes supported image files and
+                    links them to relevant analysis records.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="feature-icon">📈</div>
+                <h3>Analytics Dashboard</h3>
+                <p>
+                    Displays analysis totals, classification
+                    distribution and monthly activity.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Cyber Safety Center</h3>
+                <p>
+                    Provides online safety awareness,
+                    support contacts and official reporting
+                    information.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- TECHNOLOGY -->
+
+        <h2 class="section-title">Technology Stack</h2>
+
+        <section class="tech-grid">
+
+            <div class="tech">
+                <strong>Python</strong>
+                <span>Core Programming</span>
+            </div>
+
+            <div class="tech">
+                <strong>Flask</strong>
+                <span>Web Framework</span>
+            </div>
+
+            <div class="tech">
+                <strong>Machine Learning</strong>
+                <span>Decision Tree Model</span>
+            </div>
+
+            <div class="tech">
+                <strong>SQLite</strong>
+                <span>Database Management</span>
+            </div>
+
+            <div class="tech">
+                <strong>HTML5</strong>
+                <span>Page Structure</span>
+            </div>
+
+            <div class="tech">
+                <strong>CSS3</strong>
+                <span>Interface Design</span>
+            </div>
+
+            <div class="tech">
+                <strong>JavaScript</strong>
+                <span>Interactive Elements</span>
+            </div>
+
+            <div class="tech">
+                <strong>Chart.js</strong>
+                <span>Data Visualization</span>
+            </div>
+
+        </section>
+
+
+        <!-- DIFFERENCE -->
+
+        <section class="highlight">
+
+            <h2>What Makes FakeGuard AI Different?</h2>
+
+            <p>
+                FakeGuard AI is designed around explainability
+                and responsible use rather than displaying
+                an unexplained prediction alone.
+            </p>
+
+            <ul>
+                <li>Displays the Decision Tree's actual decision path.</li>
+                <li>Stores analysis records for later review.</li>
+                <li>Supports side-by-side profile record comparison.</li>
+                <li>Connects evidence records with saved analyses.</li>
+                <li>Provides visual analytics and detailed reports.</li>
+                <li>Combines technical analysis with cyber safety awareness.</li>
+            </ul>
+
+        </section>
+
+
+        <!-- RESPONSIBLE AI -->
+
+        <h2 class="section-title">Responsible AI and Limitations</h2>
+
+        <section class="card">
+
+            <h3>Designed for Awareness, Not Accusation</h3>
+
+            <p>
+                FakeGuard AI analyses only the information
+                manually entered by the user. It does not
+                connect to Instagram to retrieve account data,
+                access private profiles or verify a person's identity.
+            </p>
+
+            <p>
+                A classification of "More Fake-Profile Patterns"
+                or "Fewer Fake-Profile Patterns" represents
+                the model's learned patterns, not a confirmed
+                statement about an account.
+            </p>
+
+            <p>
+                The displayed score is the training-class share
+                at the reached Decision Tree leaf. It is not
+                a calibrated probability of account authenticity.
+            </p>
+
+        </section>
+
+
+        <div class="disclaimer">
+            <strong>Project Vision:</strong>
+            To make AI-based profile pattern analysis more
+            understandable, organized and accessible while
+            encouraging responsible digital behaviour and
+            informed online safety decisions.
+        </div>
+
+
+        <div class="footer">
+            FakeGuard AI
+            <br>
+            Trust. Detect. Understand. Report.
+            <br><br>
+            Explainable AI • Digital Intelligence • Cyber Awareness
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

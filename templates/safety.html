@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Safety Center | FakeGuard AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #0b1120;
+            color: #e8eef8;
+            font-family: Arial, sans-serif;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #111c30;
+            padding: 28px 18px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            color: #38bdf8;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .nav a {
+            display: block;
+            color: #aab8cc;
+            text-decoration: none;
+            padding: 13px 14px;
+            margin: 6px 0;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #17334c;
+            color: #38bdf8;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .top-label {
+            color: #38bdf8;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin: 12px 0;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            line-height: 1.8;
+            max-width: 850px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #102d43, #14223b);
+            border: 1px solid #24516c;
+            border-radius: 17px;
+            padding: 30px;
+            margin: 28px 0;
+        }
+
+        .hero h2 {
+            color: #67e8f9;
+            margin-top: 0;
+            font-size: 23px;
+        }
+
+        .hero p {
+            color: #c3d2e3;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            font-size: 21px;
+            margin: 32px 0 17px;
+        }
+
+        .helpline-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .helpline-card {
+            background: #111c30;
+            border: 1px solid #263b55;
+            border-radius: 14px;
+            padding: 21px;
+        }
+
+        .helpline-card h3 {
+            font-size: 15px;
+            line-height: 1.5;
+            margin-top: 0;
+        }
+
+        .number {
+            color: #38bdf8;
+            font-size: 29px;
+            font-weight: bold;
+            margin: 13px 0;
+        }
+
+        .helpline-card p {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .emergency {
+            border-color: #8b3443;
+        }
+
+        .emergency .number {
+            color: #fda4af;
+        }
+
+        .portal {
+            background: #102b3d;
+            border: 1px solid #155e75;
+            border-radius: 14px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        .portal h2 {
+            color: #67e8f9;
+            margin-top: 0;
+        }
+
+        .portal p {
+            color: #c1d5e5;
+            line-height: 1.8;
+        }
+
+        .portal-link {
+            display: inline-block;
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .portal-link:hover {
+            background: #0ea5e9;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+        }
+
+        .tip-card {
+            background: #111c30;
+            border: 1px solid #263b55;
+            border-radius: 13px;
+            padding: 21px;
+        }
+
+        .tip-card h3 {
+            color: #67e8f9;
+            font-size: 16px;
+            margin-top: 0;
+        }
+
+        .tip-card p {
+            color: #aab8cc;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        .steps {
+            background: #111c30;
+            border: 1px solid #263b55;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .step {
+            display: flex;
+            gap: 16px;
+            padding: 15px 0;
+            border-bottom: 1px solid #263b55;
+        }
+
+        .step:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            background: #173c55;
+            color: #67e8f9;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+
+        .step-content h3 {
+            margin: 4px 0 7px;
+            font-size: 15px;
+        }
+
+        .step-content p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .disclaimer {
+            background: #19283a;
+            border-left: 4px solid #38bdf8;
+            border-radius: 7px;
+            padding: 18px;
+            margin-top: 28px;
+            color: #bdcddd;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer {
+            color: #64748b;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 35px;
+            padding: 20px;
+        }
+
+        @media(max-width: 1100px) {
+            .helpline-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 850px) {
+            .layout { display: block; }
+            .sidebar { width: 100%; }
+            .nav { display: flex; flex-wrap: wrap; }
+            .main { padding: 22px; }
+        }
+
+        @media(max-width: 600px) {
+            .helpline-grid,
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 { font-size: 25px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">FakeGuard AI</div>
+
+        <nav class="nav">
+            <a href="{{ url_for('index') }}">Dashboard</a>
+            <a href="{{ url_for('analysis_history') }}">Analysis History</a>
+            <a href="{{ url_for('compare') }}">Profile Comparison</a>
+            <a href="{{ url_for('analytics') }}">Analytics</a>
+            <a href="{{ url_for('evidence_history') }}">Evidence Center</a>
+            <a href="{{ url_for('safety') }}" class="active">Cyber Safety</a>
+            <a href="{{ url_for('about') }}">About Project</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+
+    </aside>
+
+
+    <main class="main">
+
+        <div class="top-label">DIGITAL PROTECTION & AWARENESS</div>
+
+        <h1>Cyber Safety Center</h1>
+
+        <p class="subtitle">
+            A central place to understand online risks, find support
+            contacts, report cybercrime and learn how to protect
+            your digital identity.
+        </p>
+
+
+        <section class="hero">
+
+            <h2>Your Digital Safety Matters</h2>
+
+            <p>
+                FakeGuard AI helps users understand suspicious
+                profile patterns and learn responsible online
+                safety practices. If you experience impersonation,
+                harassment, threats or online fraud, use trusted
+                reporting channels and seek help from a trusted person.
+            </p>
+
+        </section>
+
+
+        <!-- HELPLINES -->
+
+        <h2 class="section-title">Important Support Helplines</h2>
+
+        <p class="subtitle">
+            Support contact information configured for this application.
+            If a number does not connect, use the official reporting
+            website or contact local emergency services.
+        </p>
+
+        <section class="helpline-grid">
+
+            {% for item in helplines %}
+
+            <div class="helpline-card
+                {% if item.number == '112' %}emergency{% endif %}">
+
+                <h3>{{ item.name }}</h3>
+
+                <div class="number">{{ item.number }}</div>
+
+                <p>{{ item.description }}</p>
+
+            </div>
+
+            {% endfor %}
+
+        </section>
+
+
+        <!-- OFFICIAL REPORTING PORTAL -->
+
+        <section class="portal">
+
+            <h2>Official Cybercrime Reporting Portal</h2>
+
+            <p>
+                The Government of India's National Cyber Crime
+                Reporting Portal provides an official channel
+                for reporting cybercrime incidents.
+            </p>
+
+            <p>
+                For suspected online financial fraud, contact
+                the 1930 helpline promptly and follow the
+                official reporting instructions.
+            </p>
+
+            <a class="portal-link"
+               href="https://cybercrime.gov.in/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Visit Cybercrime Portal ↗
+            </a>
+
+        </section>
+
+
+        <!-- SAFETY TIPS -->
+
+        <h2 class="section-title">Essential Online Safety Practices</h2>
+
+        <section class="tips-grid">
+
+            <div class="tip-card">
+                <h3>01. Protect Your Password</h3>
+                <p>
+                    Use strong, unique passwords for different
+                    accounts. Never share your password or
+                    verification codes with anyone.
+                </p>
+            </div>
+
+            <div class="tip-card">
+                <h3>02. Enable Two-Factor Authentication</h3>
+                <p>
+                    Add an extra security step to your accounts
+                    wherever the service provides this feature.
+                </p>
+            </div>
+
+            <div class="tip-card">
+                <h3>03. Check Suspicious Links</h3>
+                <p>
+                    Avoid unknown links, unexpected attachments
+                    and websites asking for sensitive personal
+                    or financial information.
+                </p>
+            </div>
+
+            <div class="tip-card">
+                <h3>04. Protect Personal Information</h3>
+                <p>
+                    Think before sharing your phone number,
+                    address, school or workplace details,
+                    private photographs or identity documents.
+                </p>
+            </div>
+
+            <div class="tip-card">
+                <h3>05. Be Careful With Unknown Profiles</h3>
+                <p>
+                    Verify information through trusted channels.
+                    Do not assume that a profile is genuine
+                    just because it has photographs or followers.
+                </p>
+            </div>
+
+            <div class="tip-card">
+                <h3>06. Review Account Privacy</h3>
+                <p>
+                    Check your privacy settings regularly and
+                    limit who can view your personal information
+                    and contact you.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- EVIDENCE PRESERVATION -->
+
+        <h2 class="section-title">Digital Evidence Preservation</h2>
+
+        <section class="steps">
+
+            <div class="step">
+                <div class="step-number">1</div>
+
+                <div class="step-content">
+                    <h3>Preserve Original Information</h3>
+                    <p>
+                        Keep relevant messages, profile links,
+                        dates and screenshots. Avoid editing
+                        the original evidence.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="step">
+                <div class="step-number">2</div>
+
+                <div class="step-content">
+                    <h3>Record Relevant Details</h3>
+                    <p>
+                        Note when the incident happened and
+                        which platform was involved. Do not
+                        publicly share sensitive information.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="step">
+                <div class="step-number">3</div>
+
+                <div class="step-content">
+                    <h3>Store Evidence Securely</h3>
+                    <p>
+                        Keep copies in a secure location with
+                        access limited to trusted people.
+                        FakeGuard AI's Evidence Center can
+                        organize supported image files.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="step">
+                <div class="step-number">4</div>
+
+                <div class="step-content">
+                    <h3>Report Through Official Channels</h3>
+                    <p>
+                        Submit relevant information through
+                        the platform's reporting feature or
+                        the appropriate official authority.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- IF SOMETHING HAPPENS -->
+
+        <h2 class="section-title">If You Experience an Online Threat</h2>
+
+        <section class="tips-grid">
+
+            <div class="tip-card">
+                <h3>Do Not Respond Under Pressure</h3>
+                <p>
+                    Avoid sharing additional personal information,
+                    passwords, OTPs or money in response to threats
+                    or suspicious requests.
+                </p>
+            </div>
+
+            <div class="tip-card">
+                <h3>Get Support</h3>
+                <p>
+                    Speak with a trusted adult, family member,
+                    teacher or appropriate support service.
+                    If you are in immediate danger, contact
+                    emergency services.
+                </p>
+            </div>
+
+        </section>
+
+
+        <div class="disclaimer">
+            <strong>Important Safety Note:</strong>
+            FakeGuard AI is an educational profile-pattern
+            analysis and awareness platform. It is not a police
+            service, emergency service or official account
+            verification system. Its model output does not prove
+            that a person or profile is fake. Always rely on
+            appropriate official channels for reporting and support.
+        </div>
+
+
+        <div class="footer">
+            FakeGuard AI | Trust. Detect. Understand. Report.
+            <br>
+            Digital Awareness • Responsible AI • Online Safety
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
